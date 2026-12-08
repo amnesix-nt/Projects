@@ -9,9 +9,11 @@
 
   // placeholder: its own element so the whole text node matches a key of texts.js
   function t(s) { return '<span class="todo">[' + s + ']</span>' }
+  // on the public site, words that only make sense with a missing fact are hidden with it; alt is shown instead (see index.css)
+  function opt(s, alt) { return '<span class="jb-opt">' + s + '</span>' + (alt ? '<span class="jb-alt">' + alt + '</span>' : '') }
   var mail = '<a href="mailto:' + EMAIL + '">' + EMAIL + '</a>'
-  var company = t('Raison sociale')
-  var privacyMail = t('Email contact données personnelles')
+  var company = opt(t('Raison sociale'), 'JetBridge International')
+  var privacyMail = opt(t('Email contact données personnelles'), mail)
 
   var LEGAL = [
     '<h1>Legal notice</h1>',
@@ -19,7 +21,7 @@
 
     '<h2>Publisher</h2>',
     '<dl>',
-    '<dt>Company</dt><dd>' + company + ', trading as JetBridge International</dd>',
+    '<dt>Company</dt><dd>' + opt(t('Raison sociale') + ', trading as ') + 'JetBridge International</dd>',
     '<dt>Legal form and share capital</dt><dd>' + t('Forme juridique') + ' with a share capital of ' + t('Capital social') + '</dd>',
     '<dt>Registered office</dt><dd>' + t('Adresse du siège') + '</dd>',
     '<dt>Registration</dt><dd>RCS ' + t('Ville du RCS') + ' ' + t('Numéro RCS') + ' · SIRET ' + t('Numéro SIRET') + '</dd>',
@@ -29,12 +31,14 @@
     '<dt>Director of publication</dt><dd>' + t('Directeur de la publication') + '</dd>',
     '</dl>',
 
+    '<div class="jb-opt-all">',
     '<h2>Hosting</h2>',
     '<dl>',
     '<dt>Host</dt><dd>' + t('Hébergeur : nom') + '</dd>',
     '<dt>Address</dt><dd>' + t('Hébergeur : adresse') + '</dd>',
     '<dt>Phone</dt><dd>' + t('Hébergeur : téléphone') + '</dd>',
     '</dl>',
+    '</div>',
 
     '<h2>Purpose of this website</h2>',
     '<p>This website presents the flight support services of JetBridge International: ground handling, dispatch, flight operations, inflight catering and fuel, for private, diplomatic, military, medical and cargo flights. The information it contains is general. It is not a binding offer: every service is confirmed in writing, for each flight, by our operations team.</p>',
@@ -42,7 +46,7 @@
     '<h2>Intellectual property</h2>',
     '<p>The whole of this website, including its structure, texts, graphics, images, animations, 3D scenes, logos and the JetBridge name and brand, is protected by French and international intellectual property law. Unless stated otherwise, it belongs to ' + company + ' or is used with permission. Any reproduction, representation, adaptation or reuse, in whole or in part and by any means, without our prior written consent is prohibited and may constitute an infringement under articles L.335-2 and following of the French Intellectual Property Code.</p>',
     '<p>Aircraft manufacturer names and models are mentioned for information only and remain the property of their owners.</p>',
-    '<p>Credits: ' + t('Crédits photos et modèles 3D') + '</p>',
+    '<p class="jb-opt">Credits: ' + t('Crédits photos et modèles 3D') + '</p>',
 
     '<h2>Liability</h2>',
     '<p>We take care to keep the information on this website accurate and up to date, but we cannot guarantee that it is complete or free of errors, and it may change without notice. Operational information (airport conditions, permits, slots, fuel availability) is always confirmed for each flight and must never be relied on from this website alone.</p>',
@@ -55,7 +59,7 @@
     '<p>How we handle personal data, your rights under the GDPR and our use of cookies are explained in our <a href="#privacy-policy">privacy policy</a>.</p>',
 
     '<h2>Applicable law</h2>',
-    '<p>This legal notice is governed by French law. Any dispute relating to this website shall be brought before the competent courts of ' + t('Ville du tribunal compétent') + ', subject to any mandatory rule to the contrary.</p>',
+    '<p>This legal notice is governed by French law. Any dispute relating to this website shall be brought before the competent courts' + opt(' of ' + t('Ville du tribunal compétent')) + ', subject to any mandatory rule to the contrary.</p>',
 
     '<p class="jbl-date">Last updated: ' + UPDATED + '</p>',
   ].join('')
@@ -65,8 +69,8 @@
     '<p class="jbl-lead">How JetBridge International collects and uses personal data, in line with Regulation (EU) 2016/679 (GDPR) and the amended French Data Protection Act of 6 January 1978.</p>',
 
     '<h2>1. Data controller</h2>',
-    '<p>The controller is ' + company + ', trading as JetBridge International, ' + t('Adresse du siège') + '.</p>',
-    '<p>For any question about your personal data, or to exercise your rights, write to ' + privacyMail + ' or by post to the address above, for the attention of ' + t('Responsable données personnelles ou DPO') + '.</p>',
+    '<p>The controller is ' + opt(t('Raison sociale') + ', trading as ') + 'JetBridge International' + opt(', ' + t('Adresse du siège')) + '.</p>',
+    '<p>For any question about your personal data, or to exercise your rights, write to ' + privacyMail + opt(' or by post to ' + t('Adresse du siège')) + opt(', for the attention of ' + t('Responsable données personnelles ou DPO')) + '.</p>',
 
     '<h2>2. What we collect and how</h2>',
     '<p>This website has no account, no newsletter and no database. Its forms (the handling request and the flight brief) do not send anything to our servers: they prepare an email in your own email software, which you review and send yourself. We receive the data only if you send that email, or when you write to us or call us. It may include:</p>',
